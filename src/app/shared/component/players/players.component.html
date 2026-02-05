@@ -1,0 +1,53 @@
+<div class="row">
+    <div class="col-md-9">
+        <div class="card">
+            <div class="card-body">
+                <div class="form-group">
+                    <input type="text" [(ngModel)]="searchVal" placeholder="Search A Player ..." class="form-control">
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <select class="form-control" [(ngModel)]="selectedVal">
+            <option value="">Search All Player</option>
+            <option value="">Search By Name</option>
+            <option value="">Search By Country</option>
+            <option value="">Search By Role</option>
+        </select>
+    </div>
+</div>
+
+
+<div class="table-responsive mt-5">
+    <table class="table table-bordered align-middle text-center">
+        <thead class="table-dark">
+            <tr>
+                <th>Sr No</th>
+                <th>Name</th>
+                <th>Country</th>
+                <th>Runs</th>
+                <th>Hundreds</th>
+                <th>Role</th>
+            </tr>
+        </thead>
+
+        <tbody *ngIf="(playerArr|filter:searchVal:selectedVal).length>0;else noPlayer">
+            <tr *ngFor="let player of playerArr|filter:searchVal:selectedVal; let i = index">
+                <td>{{ i + 1 }}</td>
+                <td class="fw-bold">{{ player.name }}</td>
+                <td>{{ player.country }}</td>
+                <td>{{ player.runs }}</td>
+                <td>{{ player.hundreds }}</td>
+                <td>{{player.role}}</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+
+<ng-template #noPlayer class="mt-5">
+    <p class="alert alert-info mt-5">
+        No Player Are Available In List
+    </p>
+</ng-template>
